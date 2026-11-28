@@ -284,3 +284,7 @@ h1, h2, h3, p { margin: 0; }
 .pay-box li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .pay-box p { color: var(--muted); font-size: 14px; margin: 6px 0 10px; }
 @media (max-width: 720px) { .account { padding: 5px 10px; font-size: 13px; } }
+.pay-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; text-align: center; }
+.pay-ok { color: #69f0ae; font-weight: 700; margin: 10px 0 0; text-align: center; }
+#cardBox { margin-top: 14px; }
+#legalLink { color: var(--muted); font-size: 14px; }

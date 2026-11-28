@@ -83,6 +83,7 @@ function render() {
   $('social').innerHTML = soc.length ? `<span>${esc(t(UI.followUs))}:</span> ` + soc.map(([k, c, label]) =>
     `<a class="soc-link ${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${label}</a>`).join('') : '';
   $('footer').textContent = t(UI.footer);
+  $('legalLink').textContent = t(UI.legal);
   $('footMail').textContent = CONTACT.email;
   $('footMail').href = `mailto:${CONTACT.email}`;
   $('year').textContent = new Date().getFullYear();
@@ -274,9 +275,12 @@ function renderSub() {
   $('subPlans').innerHTML = PLANS.map(p => `
     <button type="button" data-plan="${p}" aria-pressed="${p === subPlan}"><b>${esc(t(UI.plan[p]))}</b>
       <span>${money(tier, p)}</span>${p === 'year' ? `<em>${esc(t(UI.best))}</em>` : ''}</button>`).join('');
-  const card = ((PAY.card || {})[tier] || {})[subPlan];
-  $('payCard').hidden = !card;
-  if (card) { $('payCard').href = card.replace('{app}', a.id); $('payCard').textContent = t(UI.payCard); }
+  const priceId = paddlePrice(tier, subPlan);
+  $('cardBox').hidden = !priceId;
+  $('payCard').textContent = `${t(UI.payCard)} · $${TIERS[tier].usd[subPlan]}`;
+  $('payCardNote').textContent = t(UI.payCardNote);
+  $('orManual').hidden = !priceId;
+  $('orManual').textContent = t(UI.orManual);
   $('payTransferTitle').textContent = t(UI.payTransfer);
   $('payLines').innerHTML = (PAY.transfer || []).map(([k, v]) => `<li><b>${esc(k)}</b><span dir="ltr">${esc(v)}</span></li>`).join('');
   $('payNote').textContent = (PAY.transfer || []).length ? t(UI.payAfter) : t(UI.payAsk);
@@ -302,9 +306,63 @@ function updateSubLinks() {
 }
 function openSub(id) {
   subApp = id || subApp;
+  $('paidMsg').hidden = true;
   renderSub();
   $('sub').showModal();
 }
+
+// ---------------------------------------------------------------- Paddle card checkout
+const paddlePrice = (tier, plan) => {
+  const p = PAY.paddle || {};
+  return p.token && p.prices && p.prices[tier] && p.prices[tier][plan] || '';
+};
+let paddleReady = null;
+function loadPaddle() {
+  if (paddleReady) return paddleReady;
+  paddleReady = new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+    s.onload = () => {
+      if (PAY.paddle.env === 'sandbox') Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: PAY.paddle.token,
+        eventCallback: ev => {
+          if (ev.name === 'checkout.completed') {
+            $('paidMsg').textContent = t(UI.paid);
+            $('paidMsg').hidden = false;
+            setTimeout(() => { try { Paddle.Checkout.close(); } catch (e) { /* already closed */ }
+              if (!$('sub').open) $('sub').showModal(); }, 2500);
+          }
+        },
+      });
+      ok();
+    };
+    s.onerror = () => { paddleReady = null; fail(new Error('paddle')); };
+    document.head.appendChild(s);
+  });
+  return paddleReady;
+}
+$('payCard').addEventListener('click', async () => {
+  const email = $('subEmail').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+    $('subEmail').focus();
+    $('subEmail').setCustomValidity(t(UI.needEmail));
+    $('subEmail').reportValidity();
+    return;
+  }
+  const a = APPS.find(x => x.id === subApp);
+  const priceId = paddlePrice(tierOf(a), subPlan);
+  if (!priceId) return;
+  try { await loadPaddle(); } catch (e) { return; }
+  $('sub').close();                       // Paddle's overlay must not sit under the modal dialog
+  Paddle.Checkout.open({
+    items: [{ priceId, quantity: 1 }],
+    customer: { email },
+    customData: { syntrix_email: email, app: a.id, plan: subPlan },
+    settings: { displayMode: 'overlay', theme: 'dark', locale: lang === 'ar' ? 'ar' : lang },
+  });
+});
+$('subEmail').addEventListener('input', () => $('subEmail').setCustomValidity(''));
 $('subApp').addEventListener('change', e => { subApp = e.target.value; renderSub(); });
 $('subPlans').addEventListener('click', e => {
   const b = e.target.closest('[data-plan]');

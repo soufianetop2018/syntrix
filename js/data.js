@@ -31,10 +31,21 @@ const TIERS = {
   pro:   { mad: { week: 23, month: 63, year: 472 }, usd: { week: 2.3, month: 6.3, year: 47 } },
 };
 // How to pay. Empty = that way is not shown.
-//  card:     a checkout link per plan and tier (Lemon Squeezy / Paddle / Gumroad…), {app} is replaced by the app id.
+//  paddle:   card payment through Paddle (Merchant of Record). token = the client-side token
+//            (Paddle → Developer tools → Authentication, starts with live_ or test_), prices = the price IDs (pri_…)
+//            of 6 ONE-TIME prices (week / month / year × basic / pro), in USD. Empty token = card button hidden.
+//            After payment the Supabase function paddle-webhook activates the period by itself.
 //  transfer: bank / CashPlus / Wafacash details shown to the buyer (one line per way).
 const PAY = {
-  card: { basic: { week: '', month: '', year: '' }, pro: { week: '', month: '', year: '' } },
+  paddle: {
+    env: 'production',            // 'sandbox' while testing with a sandbox account
+    token: 'live_6557a7404387e7bfc4da429da25',   // client-side token (public by design)
+    // Paddle catalog: «Syntrix app access — Standard» pro_01m8h5hbt7pd7psjm7q2ms94xp / «— Pro» pro_01m8h5j1tqz5386yk0nmmmknf0
+    prices: {
+      basic: { week: 'pri_01m8h5nx0jk438t1b4qzd9ctr3', month: 'pri_01m8h5pfdb9yztbt4nfedxc5gc', year: 'pri_01m8h5pqcez5qy4m5cvty9j8k5' },
+      pro:   { week: 'pri_01m8h5k4h1c9van61ar8bjt4hr', month: 'pri_01m8h5m3xjchkg47pmehf3azy1', year: 'pri_01m8h5mmz9954srbsfkm19kas4' },
+    },
+  },
   transfer: [
     // e.g. ['CIH Bank — RIB', '230 …'], ['CashPlus / Wafacash', 'Nom complet + ville'],
   ],
@@ -135,6 +146,17 @@ const UI = {
   sendReceipt: ['✉ أرسل طلب الاشتراك', '✉ Envoyer la demande', '✉ Send the request'],
   waReceipt: ['واتساب', 'WhatsApp', 'WhatsApp'],
   subMail: ['طلب اشتراك', 'Demande d\'abonnement', 'Subscription request'],
+  payCardNote: ['دفع آمن عبر Paddle بالبطاقة أو PayPal. يُفعَّل التطبيق تلقائياً في حسابك بعد الدفع، بدون تجديد تلقائي.',
+                'Paiement sécurisé par Paddle (carte ou PayPal). L\'application est activée automatiquement sur votre compte, sans renouvellement automatique.',
+                'Secure payment by Paddle (card or PayPal). The app is activated on your account automatically, with no auto-renewal.'],
+  needEmail: ['اكتب بريد حسابك في Syntrix أولاً (نفس البريد الذي تستعمله داخل التطبيق).',
+              'Indiquez d\'abord l\'e-mail de votre compte Syntrix (le même que dans l\'application).',
+              'Enter your Syntrix account e-mail first (the same one you use in the app).'],
+  paid: ['تم الدفع ✓ سيُفعَّل التطبيق في حسابك خلال دقيقة. افتح التطبيق وسجّل الدخول بنفس البريد.',
+         'Paiement reçu ✓ L\'application sera activée sur votre compte d\'ici une minute. Ouvrez-la avec le même e-mail.',
+         'Payment received ✓ The app will be active on your account within a minute. Open it and sign in with the same e-mail.'],
+  orManual: ['أو بدون بطاقة', 'Ou sans carte', 'Or without a card'],
+  legal: ['الشروط والخصوصية والاسترجاع', 'Conditions, confidentialité et remboursement', 'Terms, privacy & refunds'],
   haveCode: ['عندك كود؟ فعّله من «حسابي» أو داخل التطبيق.', 'Vous avez un code ? Activez-le dans « Mon compte » ou dans l\'application.', 'Got a code? Activate it in "My account" or inside the app.'],
 };
 

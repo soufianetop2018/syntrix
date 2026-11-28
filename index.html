@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/mark-192.png">
-  <link rel="stylesheet" href="css/style.css?v=20261128b">
+  <link rel="stylesheet" href="css/style.css?v=20261128c">
 </head>
 <body>
   <a class="skip" href="#work">⬇</a>
@@ -115,6 +115,7 @@
       <div class="brand small"><img src="img/mark-192.png" alt="" width="28" height="28"><span>Syntrix</span>
         <small dir="ltr">Code • Create • Innovate</small></div>
       <p id="footer"></p>
+      <p><a id="legalLink" href="legal.html"></a></p>
       <p dir="ltr" class="copy-year">© <span id="year"></span> Syntrix · <a id="footMail"></a></p>
     </div>
   </footer>
@@ -146,12 +147,17 @@
     <h3 id="subTitle"></h3>
     <select id="subApp"></select>
     <div class="plans" id="subPlans"></div>
-    <a class="btn primary big dl" id="payCard" target="_blank" rel="noopener" hidden></a>
+    <input id="subEmail" type="email" dir="ltr" autocomplete="email" style="margin-top:12px">
+    <div id="cardBox" hidden>
+      <button class="btn primary big dl" id="payCard" type="button"></button>
+      <p class="pay-note" id="payCardNote"></p>
+      <p class="pay-ok" id="paidMsg" hidden></p>
+    </div>
     <div class="pay-box">
+      <small class="muted" id="orManual"></small>
       <b id="payTransferTitle"></b>
       <ul id="payLines"></ul>
       <p id="payNote"></p>
-      <input id="subEmail" type="email" dir="ltr" autocomplete="email">
       <div class="cta center">
         <a class="btn primary" id="subSend"></a>
         <a class="btn wa" id="subWa" target="_blank" rel="noopener" hidden></a>
@@ -160,9 +166,9 @@
     <button class="skip-dl" id="subCode" type="button"></button>
   </dialog>
 
-  <script src="js/data.js?v=20261128b"></script>
-  <script src="js/images.js?v=20261128b"></script>
-  <script src="gate/syntrix-gate.js?v=20261128b"></script>
-  <script src="js/app.js?v=20261128b"></script>
+  <script src="js/data.js?v=20261128c"></script>
+  <script src="js/images.js?v=20261128c"></script>
+  <script src="gate/syntrix-gate.js?v=20261128c"></script>
+  <script src="js/app.js?v=20261128c"></script>
 </body>
 </html>
