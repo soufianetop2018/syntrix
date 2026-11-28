@@ -31,6 +31,7 @@
       <div class="langs" role="group" aria-label="Language">
         <button data-lang="ar">ع</button><button data-lang="fr">FR</button><button data-lang="en">EN</button>
       </div>
+      <button class="account" id="accountBtn" type="button"></button>
     </div>
   </header>
 
@@ -62,6 +63,19 @@
         <p class="sub" id="workSub"></p>
         <div class="filters" id="filters" role="toolbar"></div>
         <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="sec pricing" id="pricing">
+      <div class="wrap">
+        <h2 class="h2" id="pricingTitle"></h2>
+        <p class="sub" id="pricingSub"></p>
+        <div class="tiers" id="tiers"></div>
+        <div class="how-sub">
+          <h3 id="howSubTitle"></h3>
+          <ol id="howSubSteps"></ol>
+          <button class="link-btn" id="pricingCode" type="button"></button>
+        </div>
       </div>
     </section>
 
@@ -127,8 +141,28 @@
     <details class="how"><summary id="howTitle"></summary><ol id="howSteps"></ol></details>
   </dialog>
 
+  <dialog class="gate sub" id="sub" aria-labelledby="subTitle">
+    <button class="x" id="subClose" type="button">✕</button>
+    <h3 id="subTitle"></h3>
+    <select id="subApp"></select>
+    <div class="plans" id="subPlans"></div>
+    <a class="btn primary big dl" id="payCard" target="_blank" rel="noopener" hidden></a>
+    <div class="pay-box">
+      <b id="payTransferTitle"></b>
+      <ul id="payLines"></ul>
+      <p id="payNote"></p>
+      <input id="subEmail" type="email" dir="ltr" autocomplete="email">
+      <div class="cta center">
+        <a class="btn primary" id="subSend"></a>
+        <a class="btn wa" id="subWa" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+    <button class="skip-dl" id="subCode" type="button"></button>
+  </dialog>
+
   <script src="js/data.js"></script>
   <script src="js/images.js"></script>
+  <script src="gate/syntrix-gate.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

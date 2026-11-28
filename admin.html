@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Syntrix — إدارة الاشتراكات</title>
+  <link rel="icon" href="img/favicon.png">
+  <style>
+    :root { --bg: #060a1f; --surface: #0f1638; --line: rgba(160, 180, 255, .18); --text: #eef1ff; --muted: #a3aed6; --accent: #3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+    h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input, button { font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #070b25; color: var(--text); }
+    button { background: var(--accent); border: 0; font-weight: 700; cursor: pointer; }
+    button.ghost { background: transparent; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .wrap-x { overflow-x: auto; }
+    code { font-family: Consolas, monospace; font-size: 15px; letter-spacing: 1px; }
+    #codesOut { white-space: pre-wrap; background: #070b25; padding: 10px; border-radius: 10px; margin-top: 10px; direction: ltr; text-align: left; }
+    .msg { min-height: 22px; color: #ffab91; margin-top: 8px; } .msg.ok { color: #69f0ae; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>إدارة الاشتراكات</h1>
+  <p class="muted" id="who">…</p>
+
+  <section>
+    <h2>1. أكواد تفعيل جديدة</h2>
+    <p class="muted">بعد أن يصلك الدفع: اختر التطبيق والمدة، ثم أرسل الكود للمشتري. «كل التطبيقات» = كود يصلح لأي تطبيق يختاره.</p>
+    <div class="row">
+      <select id="cApp"></select>
+      <select id="cPlan"><option value="week">أسبوع</option><option value="month" selected>شهر</option><option value="year">سنة</option></select>
+      <input id="cCount" type="number" min="1" max="50" value="1" style="width:80px">
+      <input id="cNote" placeholder="ملاحظة (اسم المشتري، رقم الوصل…)">
+      <button id="cGo">إنشاء</button>
+    </div>
+    <div id="codesOut" hidden></div>
+    <p class="msg" id="cMsg"></p>
+  </section>
+
+  <section>
+    <h2>2. تفعيل مباشر لحساب</h2>
+    <p class="muted">إذا كان المشتري مسجّلاً: اكتب بريد حسابه فتُضاف المدة فوراً (بعد أي مدة متبقية له).</p>
+    <div class="row">
+      <input id="gEmail" type="email" dir="ltr" placeholder="email@example.com">
+      <select id="gApp"></select>
+      <select id="gPlan"><option value="week">أسبوع</option><option value="month" selected>شهر</option><option value="year">سنة</option></select>
+      <button id="gGo">تفعيل</button>
+    </div>
+    <p class="msg" id="gMsg"></p>
+  </section>
+
+  <section>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">3. الاشتراكات النشطة</h2><button class="ghost" id="reload">تحديث</button></div>
+    <p class="muted" id="stats"></p>
+    <div class="wrap-x"><table><thead><tr><th>البريد</th><th>التطبيق</th><th>المدة</th><th>ينتهي</th><th>المصدر</th></tr></thead><tbody id="active"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>4. آخر الأكواد</h2>
+    <div class="wrap-x"><table><thead><tr><th>الكود</th><th>التطبيق</th><th>المدة</th><th>ملاحظة</th><th>استعمله</th></tr></thead><tbody id="codes"></tbody></table></div>
+  </section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="gate/syntrix-gate.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const PLAN = { week: 'أسبوع', month: 'شهر', year: 'سنة', trial: 'تجربة' };
+const appName = id => id === '*' ? 'كل التطبيقات' : ((APPS.find(a => a.id === id) || {}).n || [id])[0];
+const token = () => { try { return JSON.parse(localStorage.getItem('syntrix.auth')).token; } catch (e) { return ''; } };
+const fmt = d => d ? new Date(d).toLocaleString('ar-MA', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const opts = '<option value="*">كل التطبيقات</option>' + APPS.filter(a => !a.free).map(a => `<option value="${a.id}">${esc(a.n[0])}</option>`).join('');
+$('cApp').innerHTML = opts; $('gApp').innerHTML = opts;
+function say(el, text, ok) { el.textContent = text; el.className = 'msg' + (ok ? ' ok' : ''); }
+
+async function load() {
+  const u = Syntrix.user;
+  if (!u) { $('who').innerHTML = 'سجّل الدخول بحساب المدير. <button class="ghost" id="li">دخول</button>'; $('li').onclick = Syntrix.login; return; }
+  $('who').textContent = `${u.name} · ${u.email}`;
+  try {
+    const o = await Syntrix.rpc('admin_overview', { p_token: token() });
+    $('stats').textContent = `${o.users} حساب · ${o.active.length} اشتراك مدفوع نشط · ${o.trials_24h} تجربة في آخر 24 ساعة`;
+    $('active').innerHTML = o.active.map(r => `<tr><td dir="ltr">${esc(r.email)}</td><td>${esc(appName(r.app))}</td>
+      <td>${PLAN[r.plan]}</td><td>${fmt(r.ends_at)}</td><td dir="ltr">${esc(r.source)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا شيء بعد</td></tr>';
+    $('codes').innerHTML = o.codes.map(r => `<tr><td><code>${esc(r.code)}</code></td><td>${esc(appName(r.app))}</td>
+      <td>${PLAN[r.plan]}</td><td>${esc(r.note)}</td><td dir="ltr">${r.used_by ? esc(r.used_by) + ' · ' + esc(appName(r.used_app)) + ' · ' + fmt(r.used_at) : '—'}</td></tr>`).join('');
+  } catch (e) {
+    $('stats').textContent = e.message === 'not_admin' ? 'هذا الحساب ليس حساب مدير.' : 'خطأ: ' + e.message;
+  }
+}
+
+$('cGo').onclick = async () => {
+  try {
+    const codes = await Syntrix.rpc('admin_codes', { p_token: token(), p_app: $('cApp').value, p_plan: $('cPlan').value,
+      p_count: +$('cCount').value || 1, p_note: $('cNote').value });
+    const label = `${appName($('cApp').value)} — ${PLAN[$('cPlan').value]}`;
+    $('codesOut').hidden = false;
+    $('codesOut').textContent = codes.map(c => `${c.slice(0, 4)}-${c.slice(4, 8)}-${c.slice(8)}`).join('\n');
+    say($('cMsg'), `تم: ${codes.length} كود (${label}). انسخه وأرسله للمشتري.`, true);
+    load();
+  } catch (e) { say($('cMsg'), 'خطأ: ' + e.message); }
+};
+$('gGo').onclick = async () => {
+  try {
+    const a = await Syntrix.rpc('admin_grant', { p_token: token(), p_email: $('gEmail').value, p_app: $('gApp').value, p_plan: $('gPlan').value });
+    say($('gMsg'), `تم ✓ ينتهي في ${fmt(a.ends_at)}`, true);
+    load();
+  } catch (e) { say($('gMsg'), e.message === 'no_user' ? 'لا يوجد حساب بهذا البريد.' : 'خطأ: ' + e.message); }
+};
+$('reload').onclick = load;
+// after signing in through the Syntrix window
+new MutationObserver(() => { if (!document.querySelector('.sxg') && Syntrix.user && $('who').textContent.indexOf('@') < 0) load(); })
+  .observe(document.body, { childList: true });
+load();
+</script>
+</body>
+</html>

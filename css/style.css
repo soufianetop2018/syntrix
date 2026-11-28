@@ -241,3 +241,46 @@ h1, h2, h3, p { margin: 0; }
   .btn, .card { transition: none; }
   .btn:hover, .card:hover { transform: none; }
 }
+
+/* ---------------------------------------------------------------- subscriptions */
+.account { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 99px;
+  padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.account:hover { border-color: var(--violet); }
+.shot.ph { display: grid; place-items: center; align-content: center; gap: 6px; aspect-ratio: 1024 / 500; cursor: default;
+  background: radial-gradient(circle at 30% 20%, rgba(34, 211, 238, .25), transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(168, 85, 247, .3), transparent 55%), var(--surface2); }
+.shot.ph .e { font-size: 64px; line-height: 1; }
+.shot.ph .n { font-size: 24px; font-weight: 900; }
+.sub-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.sub-row .from { color: var(--muted); font-size: 14px; flex: 1; min-width: 120px; }
+.sub-row .from small { opacity: .7; }
+.sub-btn, .trial-btn { border: 0; border-radius: 99px; padding: 7px 16px; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; color: #fff; background: var(--grad); }
+.trial-btn { background: linear-gradient(90deg, #ff9800, #ffc400); color: #1b1200; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.tier h3 { font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+.tier ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.tier li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.tier li b { flex: 1; }
+.tier li span { font-weight: 800; }
+.tier li small, .plans small { color: var(--muted); font-weight: 600; font-size: 12px; }
+.tier li.best { border-color: rgba(168, 85, 247, .6); background: rgba(168, 85, 247, .08); }
+.tier em, .plans em { font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--grad); color: #fff; }
+.tier .apps-in { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.how-sub { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.how-sub h3 { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+.how-sub ol { padding-inline-start: 20px; color: var(--muted); line-height: 1.9; }
+.link-btn, .gate.sub .skip-dl { background: none; border: 0; color: var(--cyan); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; padding: 6px 0; }
+.gate.sub h3 { margin: 0 40px 12px 0; }
+.gate.sub select, .gate.sub input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font: inherit; margin-bottom: 10px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.plans button { display: grid; gap: 4px; justify-items: center; padding: 12px 6px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface2); color: var(--text); font: inherit; cursor: pointer; }
+.plans button[aria-pressed="true"] { border-color: var(--violet); box-shadow: 0 0 0 2px rgba(168, 85, 247, .45) inset; }
+.plans span { font-weight: 800; font-size: 14px; text-align: center; }
+.pay-box { margin-top: 14px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px; }
+.pay-box ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.pay-box li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pay-box p { color: var(--muted); font-size: 14px; margin: 6px 0 10px; }
+@media (max-width: 720px) { .account { padding: 5px 10px; font-size: 13px; } }

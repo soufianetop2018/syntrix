@@ -35,8 +35,12 @@ function render() {
   document.querySelector('meta[name=description]').content = t(UI.metaDesc);
   document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 
-  const ids = ['#work', '#services', '#process', '#contact'];
-  $('nav').innerHTML = t(UI.nav).map((label, i) => `<a href="${ids[i]}">${esc(label)}</a>`).join('');
+  const ids = ['#work', '#pricing', '#services', '#process', '#contact'];
+  const labels = t(UI.nav).slice();
+  labels.splice(1, 0, t(UI.navPricing));
+  $('nav').innerHTML = labels.map((label, i) => `<a href="${ids[i]}">${esc(label)}</a>`).join('');
+  $('accountBtn').textContent = '👤 ' + t(UI.account);
+  renderPricing();
 
   $('eyebrow').textContent = t(UI.eyebrow);
   $('heroTitle').innerHTML = t(UI.heroTitle);            // own text, contains <em>
@@ -99,6 +103,12 @@ function imgFor(app) {
   return set ? 'img/' + set[lang] : '';
 }
 
+const tierOf = a => TIERS[a.tier] ? a.tier : 'basic';
+const money = (tier, plan) => {
+  const p = TIERS[tier];
+  return `${p.mad[plan]} ${t(UI.mad)} <small dir="ltr">≈ $${p.usd[plan]}</small>`;
+};
+
 function renderGrid() {
   const list = APPS.filter(a => inCat(a, cat));
   $('grid').innerHTML = list.map(a => {
@@ -109,17 +119,28 @@ function renderGrid() {
     const live = (a.link ? `
       <a class="try" href="${a.link}" target="_blank" rel="noopener">${esc(t(UI.live))} <span aria-hidden="true">↗</span></a>
       ${a.sleeps ? `<small class="sleep">${esc(t(UI.sleepNote))}</small>` : ''}` : '') + apk;
+    const img = imgFor(a);
+    const pic = img
+      ? `<button class="shot" data-img="${img}" aria-label="${esc(t(UI.enlarge))}: ${name}">
+        <img src="${img}" alt="${name}" loading="lazy" width="1024" height="500">
+        ${a.link ? `<span class="badge">● ${esc(t(UI.liveBadge))}</span>` : ''}
+      </button>`
+      : `<div class="shot ph" aria-hidden="true"><span class="e">${a.e || '✨'}</span><span class="n">${name}</span></div>`;
+    const sub = a.free ? '' : `
+        <div class="sub-row">
+          <span class="from">${money(tierOf(a), 'month')} ${esc(t(UI.per.month))}</span>
+          <button class="sub-btn" data-sub="${a.id}" type="button">${esc(t(UI.subBtn))}</button>
+          ${!a.link && !a.apk ? `<button class="trial-btn" data-req="${a.id}" type="button">${esc(t(UI.trialBtn))}</button>` : ''}
+        </div>`;
     return `
     <article class="card" data-cat="${a.cat}">
-      <button class="shot" data-img="${imgFor(a)}" aria-label="${esc(t(UI.enlarge))}: ${name}">
-        <img src="${imgFor(a)}" alt="${name}" loading="lazy" width="1024" height="500">
-        ${a.link ? `<span class="badge">● ${esc(t(UI.liveBadge))}</span>` : ''}
-      </button>
+      ${pic}
       <div class="card-body">
         <h3>${name}</h3>
         <p>${esc(t(a.d))}</p>
         <div class="chips">${a.plat.map(p => `<span>${esc(p)}</span>`).join('')}</div>
         ${live ? `<div class="live">${live}</div>` : ''}
+        ${sub}
       </div>
     </article>`;
   }).join('');
@@ -223,4 +244,98 @@ $('copyBtn').addEventListener('click', async () => {
   setTimeout(() => { $('copyBtn').textContent = t(UI.copy); }, 1800);
 });
 
+// ---------------------------------------------------------------- pricing + subscribe window
+function renderPricing() {
+  $('pricingTitle').textContent = t(UI.pricingTitle);
+  $('pricingSub').textContent = t(UI.pricingSub);
+  const tierBox = (tier, label) => `
+    <article class="tier">
+      <h3>${esc(label)}</h3>
+      <ul>${PLANS.map(p => `<li class="${p === 'year' ? 'best' : ''}"><b>${esc(t(UI.plan[p]))}</b>
+        <span>${money(tier, p)}</span>${p === 'year' ? `<em>${esc(t(UI.best))}</em>` : ''}</li>`).join('')}</ul>
+      <p class="apps-in">${APPS.filter(a => !a.free && tierOf(a) === tier).map(a => esc(t(a.n))).join(' · ')}</p>
+    </article>`;
+  $('tiers').innerHTML = tierBox('basic', t(UI.tierBasic)) + tierBox('pro', t(UI.tierPro));
+  $('howSubTitle').textContent = t(UI.howSubTitle);
+  $('howSubSteps').innerHTML = UI.howSub.map(s => `<li>${esc(t(s))}</li>`).join('');
+  $('pricingCode').textContent = t(UI.haveCode);
+  if ($('sub').open) renderSub();
+}
+
+let subApp = null, subPlan = 'month';
+function renderSub() {
+  const a = APPS.find(x => x.id === subApp) || APPS.find(x => !x.free);
+  subApp = a.id;
+  const tier = tierOf(a);
+  $('subTitle').textContent = `${t(UI.subTitle)} ${t(a.n)}`;
+  $('subApp').innerHTML = APPS.filter(x => !x.free).map(x =>
+    `<option value="${x.id}"${x.id === a.id ? ' selected' : ''}>${esc(t(x.n))}</option>`).join('');
+  $('subApp').setAttribute('aria-label', t(UI.chooseApp));
+  $('subPlans').innerHTML = PLANS.map(p => `
+    <button type="button" data-plan="${p}" aria-pressed="${p === subPlan}"><b>${esc(t(UI.plan[p]))}</b>
+      <span>${money(tier, p)}</span>${p === 'year' ? `<em>${esc(t(UI.best))}</em>` : ''}</button>`).join('');
+  const card = ((PAY.card || {})[tier] || {})[subPlan];
+  $('payCard').hidden = !card;
+  if (card) { $('payCard').href = card.replace('{app}', a.id); $('payCard').textContent = t(UI.payCard); }
+  $('payTransferTitle').textContent = t(UI.payTransfer);
+  $('payLines').innerHTML = (PAY.transfer || []).map(([k, v]) => `<li><b>${esc(k)}</b><span dir="ltr">${esc(v)}</span></li>`).join('');
+  $('payNote').textContent = (PAY.transfer || []).length ? t(UI.payAfter) : t(UI.payAsk);
+  $('subEmail').placeholder = t(UI.yourEmail);
+  if (!$('subEmail').value && window.Syntrix && Syntrix.user) $('subEmail').value = Syntrix.user.email;
+  $('subSend').textContent = t(UI.sendReceipt);
+  $('subWa').hidden = !CONTACT.whatsapp;
+  $('subWa').textContent = t(UI.waReceipt);
+  $('subCode').textContent = t(UI.haveCode);
+  updateSubLinks();
+}
+function subMessage() {
+  const a = APPS.find(x => x.id === subApp);
+  const price = TIERS[tierOf(a)].mad[subPlan];
+  return `${t(UI.subMail)}: ${t(a.n)} (${a.id}) — ${t(UI.plan[subPlan])} — ${price} MAD\n` +
+         `${t(UI.yourEmail)}: ${$('subEmail').value.trim()}`;
+}
+function updateSubLinks() {
+  const a = APPS.find(x => x.id === subApp);
+  const subj = `${t(UI.subMail)} — ${t(a.n)} — ${t(UI.plan[subPlan])}`;
+  $('subSend').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(subMessage())}`;
+  if (CONTACT.whatsapp) $('subWa').href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(subMessage())}`;
+}
+function openSub(id) {
+  subApp = id || subApp;
+  renderSub();
+  $('sub').showModal();
+}
+$('subApp').addEventListener('change', e => { subApp = e.target.value; renderSub(); });
+$('subPlans').addEventListener('click', e => {
+  const b = e.target.closest('[data-plan]');
+  if (b) { subPlan = b.dataset.plan; renderSub(); }
+});
+$('subEmail').addEventListener('input', updateSubLinks);
+$('subClose').addEventListener('click', () => $('sub').close());
+$('sub').addEventListener('click', e => { if (e.target === $('sub')) $('sub').close(); });
+$('subCode').addEventListener('click', () => { $('sub').close(); openAccount(subApp); });
+
+function openAccount(app) {
+  if (!window.Syntrix) return;
+  Syntrix.preselect = app || '';
+  Syntrix.open();
+}
+$('accountBtn').addEventListener('click', () => openAccount(''));
+$('pricingCode').addEventListener('click', () => openAccount(''));
+
+$('grid').addEventListener('click', e => {
+  const s = e.target.closest('[data-sub]');
+  if (s) { openSub(s.dataset.sub); return; }
+  const r = e.target.closest('[data-req]');
+  if (r) {
+    const a = APPS.find(x => x.id === r.dataset.req);
+    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(t(UI.requestTrial) + ' — ' + t(a.n))}`;
+  }
+});
+
 render();
+// Link from an app's gate: ?sub=<app id>#pricing opens the subscribe window for that app.
+(() => {
+  const want = new URLSearchParams(location.search).get('sub');
+  if (want && APPS.some(a => a.id === want && !a.free)) openSub(want);
+})();
