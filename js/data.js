@@ -39,6 +39,7 @@ const TIERS = {
 const PAY = {
   paddle: {
     env: 'production',            // 'sandbox' while testing with a sandbox account
+    ready: false,                 // true once Paddle approved syntrixfikra.com (before that checkout fails: transaction_checkout_not_enabled)
     token: 'live_6557a7404387e7bfc4da429da25',   // client-side token (public by design)
     // Paddle catalog: «Syntrix app access — Standard» pro_01m8h5hbt7pd7psjm7q2ms94xp / «— Pro» pro_01m8h5j1tqz5386yk0nmmmknf0
     prices: {

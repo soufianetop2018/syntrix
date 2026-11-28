@@ -314,7 +314,7 @@ function openSub(id) {
 // ---------------------------------------------------------------- Paddle card checkout
 const paddlePrice = (tier, plan) => {
   const p = PAY.paddle || {};
-  return p.token && p.prices && p.prices[tier] && p.prices[tier][plan] || '';
+  return p.ready && p.token && p.prices && p.prices[tier] && p.prices[tier][plan] || '';
 };
 let paddleReady = null;
 function loadPaddle() {
