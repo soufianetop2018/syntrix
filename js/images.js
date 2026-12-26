@@ -75,6 +75,11 @@ const IMAGES = {
   "fr": "scenetalk.webp",
   "en": "scenetalk.webp"
  },
+ "misaha": {
+  "ar": "misaha.webp",
+  "fr": "misaha.webp",
+  "en": "misaha.webp"
+ },
  "wheresmydata": {
   "ar": "wheresmydata.webp",
   "fr": "wheresmydata.webp",
