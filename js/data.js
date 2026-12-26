@@ -157,6 +157,7 @@ const UI = {
          'Paiement reçu ✓ L\'application sera activée sur votre compte d\'ici une minute. Ouvrez-la avec le même e-mail.',
          'Payment received ✓ The app will be active on your account within a minute. Open it and sign in with the same e-mail.'],
   orManual: ['أو بدون بطاقة', 'Ou sans carte', 'Or without a card'],
+  advertise: ['أعلن معنا', 'Annoncez chez nous', 'Advertise with us'],
   legal: ['الشروط والخصوصية والاسترجاع', 'Conditions, confidentialité et remboursement', 'Terms, privacy & refunds'],
   haveCode: ['عندك كود؟ فعّله من «حسابي» أو داخل التطبيق.', 'Vous avez un code ? Activez-le dans « Mon compte » ou dans l\'application.', 'Got a code? Activate it in "My account" or inside the app.'],
 };

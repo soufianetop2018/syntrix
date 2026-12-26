@@ -84,6 +84,8 @@ function render() {
     `<a class="soc-link ${c}" href="${SOCIAL[k]}" target="_blank" rel="noopener">${label}</a>`).join('') : '';
   $('footer').textContent = t(UI.footer);
   $('legalLink').textContent = t(UI.legal);
+  $('adLink').textContent = t(UI.advertise);
+  $('adLink').href = 'advertise.html?lang=' + lang;
   $('footMail').textContent = CONTACT.email;
   $('footMail').href = `mailto:${CONTACT.email}`;
   $('year').textContent = new Date().getFullYear();

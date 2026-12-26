@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أعلن معنا — Syntrix</title>
+  <meta name="description" content="اعرض إعلان شركتك أو محلك في تطبيقات Syntrix. كل إعلان نراجعه قبل ظهوره.">
+  <meta name="theme-color" content="#060a1f">
+  <link rel="canonical" href="https://syntrixfikra.com/advertise.html">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
+  <style>
+    .phone { max-width: 330px; margin: 0 auto; border: 8px solid #1b2450; border-radius: 34px; overflow: hidden; background: #1b2320; }
+    .phone .map { height: 290px; background: linear-gradient(150deg, #7a9a6a, #b59a6a 55%, #8f7a55); }
+    .phone svg { width: 100%; height: 100%; display: block; }
+    .strip { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: #fff; color: #17201c; font-size: 14px; line-height: 1.4; }
+    .strip i { flex: none; width: 44px; height: 44px; border-radius: 8px; background: #e08a1e; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 22px; }
+    .strip div { flex: 1; min-width: 0; }
+    .strip b, .strip small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .strip em { font-style: normal; font-weight: 400; font-size: 11px; border: 1px solid; border-radius: 4px; padding: 0 4px; margin-inline-end: 5px; }
+    .strip u { flex: none; text-decoration: none; background: #24508f; color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+    .cap { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .box h3 { font-size: 18px; margin-bottom: 6px; }
+    .box p, .box li { color: var(--muted); }
+    .box ul { margin: 0; padding-inline-start: 20px; }
+    .price { font-size: 24px; font-weight: 900; color: var(--text) !important; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px; margin: 24px auto 0; text-align: start; }
+    form label { color: var(--muted); font-size: 15px; } form .w { grid-column: 1 / -1; }
+    form input, form select, form textarea { display: block; width: 100%; margin-top: 4px; padding: 11px 14px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    #msg { min-height: 28px; }
+    @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Syntrix"><img src="img/mark-192.png" alt="" width="36" height="36"><span>Syntrix</span></a>
+    <div class="langs" role="group" aria-label="Language" style="margin-inline-start:auto">
+      <button data-lang="ar">ع</button><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+  </div></header>
+
+  <main>
+    <section class="hero"><div class="wrap hero-in">
+      <div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+        <div class="cta"><button class="btn primary" id="go" type="button" data-t="ask"></button></div></div>
+      <div><div class="phone" aria-hidden="true">
+          <div class="map"><svg viewBox="0 0 330 290" preserveAspectRatio="none"><path d="M0 210 L120 150 L330 190" stroke="#e9dfc8" stroke-width="9" fill="none"/><path d="M95 60 L225 45 L255 135 L120 150Z" fill="rgba(255,204,0,.35)" stroke="#ffcc00" stroke-width="3"/></svg></div>
+          <div class="strip"><i data-t="sI"></i><div><b><em data-t="sL"></em><span data-t="sT"></span></b><small data-t="sS"></small></div><u data-t="sB"></u></div>
+        </div><p class="cap" data-t="cap"></p></div>
+    </div></section>
+
+    <section class="sec"><div class="wrap"><h2 class="h2" data-t="whatT"></h2><div class="cards" id="what"></div></div></section>
+    <section class="sec alt"><div class="wrap"><h2 class="h2" data-t="appsT"></h2><div class="cards" id="apps"></div></div></section>
+    <section class="sec"><div class="wrap"><h2 class="h2" data-t="priceT"></h2><p class="sub" data-t="priceS"></p><div class="cards" id="prices"></div></div></section>
+    <section class="sec alt"><div class="wrap"><h2 class="h2" data-t="rulesT"></h2>
+      <div class="cards"><div class="box"><h3 data-t="noT"></h3><ul id="no"></ul></div><div class="box"><h3 data-t="yesT"></h3><ul id="yes"></ul></div></div></div></section>
+
+    <section class="sec contact" id="ask"><div class="wrap contact-in">
+      <h2 class="h2" data-t="ask"></h2><p class="sub" data-t="askS"></p>
+      <form id="f">
+        <label><span data-t="fN"></span><input name="n" required maxlength="80" autocomplete="organization"></label>
+        <label><span data-t="fA"></span><input name="a" required maxlength="120"></label>
+        <label><span data-t="fU"></span><input name="u" maxlength="200" dir="ltr"></label>
+        <label><span data-t="fP"></span><select name="p" id="per"></select></label>
+        <label class="w"><span data-t="fM"></span><textarea name="m" rows="3" maxlength="600"></textarea></label>
+        <div class="cta center w" style="margin-top:4px"><button class="btn primary big" data-t="send"></button><button class="btn ghost big" type="button" id="copy" data-t="copy"></button></div>
+      </form>
+      <p class="sub" id="msg" role="status"></p>
+      <p class="mail-line"><a class="mail" id="mail" dir="ltr"></a></p>
+    </div></section>
+  </main>
+  <footer class="foot"><div class="wrap foot-in"><p dir="ltr" class="copy-year">© Syntrix · <a href="index.html">syntrixfikra.com</a> · <a href="legal.html" data-t="legal"></a></p></div></footer>
+
+<script>
+'use strict';
+/* ===== ما تغيّره بنفسك ===== */
+const EMAIL = 'syntrix.fikra@gmail.com';
+const PRICES = { week: '', month: '', quarter: '' };        // مثال: week: '100'  (بالدرهم). فارغ = «حسب الاتفاق»
+const REPORTS = false;                                       // true بعد تركيب عدّاد المشاهدات في لوحة «إعلاني»
+const APPS = [{ live: false, name: { ar: 'مساحة', fr: 'Misaha', en: 'Misaha' }, d: {   // live: true بعد نشر التطبيق
+  ar: 'قياس المسافات ومساحات الأراضي على الخريطة. يناسب الطبوغرافيين والعقار ومواد البناء والفلاحة والسقي.',
+  fr: 'Mesure de distances et de terrains sur la carte. Convient aux topographes, à l’immobilier, aux matériaux de construction, à l’agriculture et à l’irrigation.',
+  en: 'Measures distances and land on the map. Suits surveyors, real estate, building materials, farming and irrigation.' } }];
+
+const T = {
+ar: { title: 'أعلن معنا — Syntrix', h1: 'أعلن عن شركتك في تطبيقاتنا', lead: 'شريط واحد واضح أسفل الشاشة، يفتح موقعك أو رقم هاتفك مباشرة. نراجع كل إعلان بأنفسنا قبل ظهوره.',
+  ask: 'اطلب إعلانك', sI: 'أ', sL: 'إعلان', sT: 'مكتبة الأمل', sS: 'لوازم مدرسية وكتب', sB: 'التفاصيل', cap: 'مثال توضيحي لمكان الإعلان',
+  whatT: 'ما يتضمنه الإعلان', what: [['صورة مربعة', 'شعارك أو صورة منتجك. نضبط قياسها لك.'], ['نص قصير', 'عنوان إلى 45 حرفا وجملة إلى 80 حرفا، بالعربية ومعها الفرنسية والإنجليزية إن أردت.'], ['زر مباشر', 'يفتح موقعك أو صفحتك أو يتصل برقمك أو يراسل بريدك.'], ['مدة محددة', 'يبدأ وينتهي في التاريخ المتفق عليه. قد تتناوب عدة إعلانات على المكان نفسه.']],
+  rep: ['أرقام واضحة', 'نرسل لك عدد المشاهدات والنقرات.'],
+  appsT: 'أين يظهر إعلانك؟', soon: 'قريبا', kids: ['دون إعلانات', 'لا نعرض أي إعلان في تطبيقات الأطفال ولا في تطبيقات القرآن ومواقيت الصلاة.'],
+  priceT: 'الأثمان', priceS: 'دفعة واحدة عن المدة كلها، دون تجديد تلقائي.', per: { week: 'أسبوع', month: 'شهر', quarter: '3 أشهر' }, dh: 'درهم', deal: 'حسب الاتفاق',
+  rulesT: 'شروط القبول', noT: 'لا نقبل', no: ['الخمور والتدخين', 'القمار والرهان والكازينو', 'المحتوى الماجن ومواقع التعارف', 'الوعود الكاذبة والربح السريع'], yesT: 'نلتزم بـ', yes: ['مراجعة الصورة والنص وصفحة الرابط قبل النشر', 'كلمة «إعلان» ظاهرة دائما', 'زر إغلاق للمستعمل', 'عدم إرسال أي معلومات عن المستعملين إلى المعلن'],
+  askS: 'املأ الخانات وسيفتح بريدك برسالة جاهزة. نرد عليك بالثمن وموعد البداية.', fN: 'اسم الشركة أو المحل', fA: 'ماذا تعلن؟', fU: 'رابط أو هاتف الإعلان', fP: 'المدة', fM: 'ملاحظة (اختياري)', send: 'أرسل الطلب', copy: 'انسخ الطلب',
+  opened: 'إن لم يفتح بريدك، انسخ الطلب وأرسله إلى العنوان أسفله.', copied: 'نُسخ الطلب. ألصقه في رسالة إلى العنوان أسفله.', subj: 'طلب إعلان', legal: 'الشروط والخصوصية' },
+fr: { title: 'Annoncez chez nous — Syntrix', h1: 'Votre entreprise dans nos applications', lead: 'Un seul bandeau clair en bas de l’écran, qui ouvre votre site ou appelle votre numéro. Nous vérifions chaque annonce avant sa diffusion.',
+  ask: 'Demander une annonce', sI: 'A', sL: 'Publicité', sT: 'Librairie Al Amal', sS: 'Fournitures et livres', sB: 'Voir', cap: 'Exemple d’emplacement',
+  whatT: 'Ce que comprend l’annonce', what: [['Image carrée', 'Votre logo ou votre produit. Nous l’adaptons au format.'], ['Texte court', 'Un titre de 45 caractères et une phrase de 80, en arabe, et en français et anglais si vous voulez.'], ['Bouton direct', 'Il ouvre votre site ou votre page, appelle votre numéro ou vous écrit.'], ['Durée fixe', 'Début et fin aux dates convenues. Plusieurs annonces peuvent alterner au même endroit.']],
+  rep: ['Chiffres clairs', 'Nous vous envoyons le nombre de vues et de clics.'],
+  appsT: 'Où paraît votre annonce ?', soon: 'Bientôt', kids: ['Sans publicité', 'Aucune annonce dans les applications pour enfants, ni dans celles du Coran et des heures de prière.'],
+  priceT: 'Tarifs', priceS: 'Un seul paiement pour toute la durée, sans renouvellement automatique.', per: { week: '1 semaine', month: '1 mois', quarter: '3 mois' }, dh: 'DH', deal: 'Sur demande',
+  rulesT: 'Conditions', noT: 'Nous refusons', no: ['L’alcool et le tabac', 'Les jeux d’argent, paris et casinos', 'Les contenus indécents et sites de rencontres', 'Les promesses trompeuses et l’argent facile'], yesT: 'Nos engagements', yes: ['Vérifier l’image, le texte et la page du lien avant diffusion', 'Toujours afficher la mention « Publicité »', 'Un bouton pour fermer l’annonce', 'Ne transmettre aucune information sur les utilisateurs à l’annonceur'],
+  askS: 'Remplissez les champs : votre messagerie s’ouvre avec un message prêt. Nous répondons avec le tarif et la date de début.', fN: 'Entreprise ou commerce', fA: 'Que voulez-vous annoncer ?', fU: 'Lien ou téléphone de l’annonce', fP: 'Durée', fM: 'Remarque (facultatif)', send: 'Envoyer la demande', copy: 'Copier la demande',
+  opened: 'Si votre messagerie ne s’ouvre pas, copiez la demande et envoyez-la à l’adresse ci-dessous.', copied: 'Demande copiée. Collez-la dans un message à l’adresse ci-dessous.', subj: 'Demande d’annonce', legal: 'Conditions et confidentialité' },
+en: { title: 'Advertise with us — Syntrix', h1: 'Your business in our apps', lead: 'One clear strip at the bottom of the screen that opens your website or calls your number. We check every ad ourselves before it runs.',
+  ask: 'Request an ad', sI: 'A', sL: 'Ad', sT: 'Al Amal Bookshop', sS: 'School supplies and books', sB: 'Details', cap: 'Example of where the ad appears',
+  whatT: 'What the ad includes', what: [['Square image', 'Your logo or product. We fit it to size.'], ['Short text', 'A title of up to 45 characters and a sentence of up to 80, in Arabic, plus French and English if you like.'], ['Direct button', 'Opens your website or page, calls your number or e-mails you.'], ['Fixed period', 'Starts and ends on the agreed dates. Several ads may take turns in the same place.']],
+  rep: ['Clear numbers', 'We send you the number of views and clicks.'],
+  appsT: 'Where does your ad appear?', soon: 'Coming soon', kids: ['Ad-free', 'No ads in children’s apps, or in the Quran and prayer-time apps.'],
+  priceT: 'Prices', priceS: 'One payment for the whole period, with no automatic renewal.', per: { week: '1 week', month: '1 month', quarter: '3 months' }, dh: 'MAD', deal: 'On request',
+  rulesT: 'What we accept', noT: 'We refuse', no: ['Alcohol and tobacco', 'Gambling, betting and casinos', 'Indecent content and dating sites', 'False promises and get-rich-quick offers'], yesT: 'We commit to', yes: ['Checking the image, text and linked page before the ad runs', 'Always showing the “Ad” label', 'A button to close the ad', 'Sending the advertiser no information about users'],
+  askS: 'Fill in the fields and your e-mail opens with a ready message. We reply with the price and start date.', fN: 'Company or shop', fA: 'What do you want to advertise?', fU: 'Link or phone for the ad', fP: 'Period', fM: 'Note (optional)', send: 'Send request', copy: 'Copy request',
+  opened: 'If your e-mail did not open, copy the request and send it to the address below.', copied: 'Request copied. Paste it into a message to the address below.', subj: 'Ad request', legal: 'Terms and privacy' } };
+
+const $ = s => document.querySelector(s), f = $('#f');
+let L = 'ar';
+const box = (h, p, tag) => { const b = document.createElement('div'); b.className = 'box'; const H = document.createElement('h3'), P = document.createElement('p'); H.textContent = h; P.textContent = p; if (tag) P.className = tag; b.append(H, P); return b; };
+const lis = (id, a) => $(id).replaceChildren(...a.map(x => { const l = document.createElement('li'); l.textContent = x; return l; }));
+function render(lang) {
+  L = T[lang] ? lang : 'ar'; const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr'; document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === L));
+  $('#what').replaceChildren(...[...t.what, ...(REPORTS ? [t.rep] : [])].map(w => box(...w)));
+  $('#apps').replaceChildren(...APPS.map(a => box(a.name[L] + (a.live ? '' : ` (${t.soon})`), a.d[L])), box(...t.kids));
+  $('#prices').replaceChildren(...Object.keys(PRICES).map(k => box(t.per[k], PRICES[k] ? `${PRICES[k]} ${t.dh}` : t.deal, 'price')));
+  lis('#no', t.no); lis('#yes', t.yes);
+  const i = Math.max(0, $('#per').selectedIndex); $('#per').replaceChildren(...Object.values(t.per).map(x => new Option(x, x))); $('#per').selectedIndex = i;
+  $('#msg').textContent = '';
+}
+const text = () => { const t = T[L], e = f.elements; return [[t.fN, e.n], [t.fA, e.a], [t.fU, e.u], [t.fP, e.p], [t.fM, e.m]].filter(x => x[1].value.trim()).map(x => x[0] + ': ' + x[1].value.trim()).join('\n'); };
+f.onsubmit = e => { e.preventDefault(); location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(T[L].subj + ' — ' + f.elements.n.value.trim())}&body=${encodeURIComponent(text().replace(/\n/g, '\r\n'))}`; $('#msg').textContent = T[L].opened; };
+$('#copy').onclick = async () => { if (!f.reportValidity()) return; try { await navigator.clipboard.writeText(text()); $('#msg').textContent = T[L].copied; } catch (e) { $('#msg').textContent = EMAIL; } };
+$('#go').onclick = () => { $('#ask').scrollIntoView(); f.elements.n.focus({ preventScroll: true }); };
+$('#mail').textContent = EMAIL; $('#mail').href = 'mailto:' + EMAIL;
+document.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => render(b.dataset.lang); });
+let saved; try { saved = localStorage.getItem('syntrix.lang'); } catch (e) { /* storage blocked */ }
+render(new URLSearchParams(location.search).get('lang') || saved || (navigator.language || 'ar').slice(0, 2));
+</script>
+</body>
+</html>
